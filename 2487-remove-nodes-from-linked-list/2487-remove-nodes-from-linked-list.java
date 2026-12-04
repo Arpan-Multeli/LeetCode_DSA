@@ -10,16 +10,46 @@
  */
 class Solution {
     public ListNode removeNodes(ListNode head) {
-     if(head == null || head.next == null){
-        return head;
-     }
+        int max = Integer.MIN_VALUE;
 
-     head.next = removeNodes(head.next);
+        ListNode curr = head;
+        ListNode prev = null;
 
-     if(head.val < head.next.val){
-        return head.next;
-     }
+        while (curr != null) {
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
 
-     return head;
-}
+        head = prev;
+
+
+        curr = head;
+        prev = null;
+
+        while (curr != null) {
+            if (curr.val < max) {
+                prev.next = curr.next;
+            } else {
+                max = curr.val;
+                prev = curr;
+            }
+            curr = curr.next;
+        }
+
+       
+        
+         prev = null;
+         curr = head;
+        while (curr != null) {
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+
+        return prev;
+
+    }
 }

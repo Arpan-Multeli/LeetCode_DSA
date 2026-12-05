@@ -10,7 +10,9 @@ class Solution {
 
         for(int i=k;i<nums.length;i++){
             sum = sum - nums[i-k] +nums[i];
-            max = Math.max(max,sum);
+            if (sum > max) {
+                max = sum;
+            }
         }
         return max/k;
         

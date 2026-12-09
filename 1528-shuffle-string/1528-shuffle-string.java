@@ -7,11 +7,13 @@ class Solution {
         }
 
 
-        StringBuilder str = new StringBuilder();
-        for(int i =0; i<arr.length;i++){
-        str.append(arr[i]);
-        }
+        // StringBuilder str = new StringBuilder();
+        // for(int i =0; i<arr.length;i++){
+        // str.append(arr[i]);
+        // }
 
-        return str.toString();
+        // return str.toString();
+
+        return String.valueOf(arr);
     }
 }

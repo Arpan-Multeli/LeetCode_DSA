@@ -1,22 +1,23 @@
 class Solution {
     public int minLights(int[] lights) {
-        int[] diff = new int[lights.length + 1];
-        boolean[] visited = new boolean[lights.length];
+        int n = lights.length;
+        int[] diff = new int[n + 1];
+        boolean[] visited = new boolean[n];
 
-        for(int i =0 ; i<lights.length ; i++){
+        for(int i =0 ; i<n ; i++){
             int idx = i;
             int num = lights[i];
 
             if(num != 0 ){
                 int left = Math.max(0,idx-num);
-                int right = Math.min(lights.length -1,idx+num);
+                int right = Math.min(n -1,idx+num);
 
                 diff[left]++;
                 diff[right+1]--;
             }
         }
-int sum =0;
-        for(int i=0;i<lights.length; i++){
+        int sum =0;
+        for(int i=0;i<n; i++){
             sum+= diff[i];
 
             if(sum > 0){
@@ -25,7 +26,7 @@ int sum =0;
         }
 
         int count = 0;
-        for(int i = 0;i < lights.length ;i++){
+        for(int i = 0;i < n ;i++){
             if(visited[i] == false){
                 count++;
                 i+=2;
